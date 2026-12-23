@@ -95,13 +95,16 @@ extension BrandHeader where Details == EmptyView {
     }
 }
 
-/// The brand's ink, and its secondary grey, in light and dark mode.
-public enum BrandColour {
+/// The brand's ink, its secondary grey and its rust, in light and dark mode, as colours and as
+/// sRGB hex values, which can be read on any thread.
+public nonisolated enum BrandColour {
     public static func inkHex(isDark: Bool) -> UInt32 { isDark ? 0xF0EDE6 : 0x1A1A1A }
     public static func ink(isDark: Bool) -> Color { Color(hex: inkHex(isDark: isDark)) }
-    public static func secondary(isDark: Bool) -> Color { Color(hex: isDark ? 0xB8B4AC : 0x4A4A4A) }
+    public static func secondaryHex(isDark: Bool) -> UInt32 { isDark ? 0xB8B4AC : 0x4A4A4A }
+    public static func secondary(isDark: Bool) -> Color { Color(hex: secondaryHex(isDark: isDark)) }
     /// The mark's rust square, lighter in dark mode.
-    public static func rust(isDark: Bool) -> Color { Color(hex: isDark ? 0xE0603C : 0xC0391B) }
+    public static func rustHex(isDark: Bool) -> UInt32 { isDark ? 0xE0603C : 0xC0391B }
+    public static func rust(isDark: Bool) -> Color { Color(hex: rustHex(isDark: isDark)) }
 }
 
 /// The header's type: Silom on the Mac (Geneva if it's missing), the system font on iPhone and iPad.
